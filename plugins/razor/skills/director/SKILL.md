@@ -17,10 +17,10 @@ Esta skill dice cómo entrar al plan. **Las reglas para trabajar en él no está
 
 **Si no aparecen**, frená y decíselo a la persona:
 
-- Falta conectar razorback, o ese acceso no incluye los planes, que se cambia en razorback, en **Mi perfil > Accesos**.
+- Falta conectar razorback, o a su cuenta de razorback le falta el permiso de lectura sobre Director, el mismo que pide la web para ver los planes.
 - Los pasos están en https://github.com/Dicsys-SA/innovacion-razorback-public#instalación, y después hay que empezar una conversación nueva.
 
-Si están las que leen y falta la que necesitás para escribir, el acceso es de solo lectura: se cambia en el mismo lugar.
+Si aparecen algunas y falta justo la que necesitás, puede estar apagada en razorback: decíselo a la persona y no la reemplaces con otra.
 
 No reemplaces el plan con un archivo, una lista en el chat ni tu memoria. La persona creería que quedó anotado, y no quedó.
 
