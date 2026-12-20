@@ -1,5 +1,5 @@
 {
-  "contrato_mcp": "1.0",
+  "contrato_mcp": "1.1",
   "herramientas": ["director_guia", "director_proyectos"],
-  "verificado_en": "2026-12-19"
+  "verificado_en": "2026-12-20"
 }
