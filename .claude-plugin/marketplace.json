@@ -1,0 +1,22 @@
+{
+  "name": "razorback-public",
+  "description": "Las herramientas de razorback para Claude y ChatGPT en la web, en la nube y en el celular.",
+  "owner": {
+    "name": "Innovación - Dicsys.AI",
+    "url": "https://innovacion.dicsys.ai"
+  },
+  "plugins": [
+    {
+      "name": "razor",
+      "displayName": "Razorback",
+      "source": "./plugins/razor",
+      "description": "El plan de tus proyectos de razorback desde Claude y ChatGPT: ver qué falta, anotar avances y decisiones, crear pendientes y cerrarlos.",
+      "author": {
+        "name": "Innovación - Dicsys.AI",
+        "url": "https://innovacion.dicsys.ai"
+      },
+      "category": "productividad",
+      "homepage": "https://innovacion.dicsys.ai"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "tools": [
+    {
+      "name": "director_proyectos",
+      "description": "Los planes de la persona. Con repo, los que corresponden a ese remoto de git; sin repo, todos.",
+      "inputSchema": {"type": "object", "properties": {"repo": {"type": "string", "maxLength": 500, "description": "El remoto de git de la sesión"}}},
+      "annotations": {"readOnlyHint": true}
+    },
+    {
+      "name": "director_guia",
+      "description": "Las reglas para trabajar con el plan. Con proyecto, también sus tipos y estados.",
+      "inputSchema": {"type": "object", "properties": {"proyecto": {"type": "string"}, "contrato": {"type": "integer", "description": "La versión mayor del contrato que conoce la skill"}}},
+      "annotations": {"readOnlyHint": true}
+    },
+    {
+      "name": "director_resumen",
+      "description": "El tablero del plan: lo que está abierto, en curso y lo que espera a la persona.",
+      "inputSchema": {"type": "object", "properties": {"proyecto": {"type": "string"}}, "required": ["proyecto"]},
+      "annotations": {"readOnlyHint": true}
+    },
+    {
+      "name": "director_buscar",
+      "description": "Busca ítems del plan por texto, tipo, estado, padre o quién lo destraba.",
+      "inputSchema": {"type": "object", "properties": {"proyecto": {"type": "string"}, "texto": {"type": "string"}, "tipo": {"type": "string"}, "estado": {"type": "string"}, "padre": {"type": "string"}, "destraba": {"type": "string"}, "limite": {"type": "integer"}}, "required": ["proyecto"]},
+      "annotations": {"readOnlyHint": true}
+    },
+    {
+      "name": "director_ver",
+      "description": "Un ítem entero, con sus relaciones y su historia.",
+      "inputSchema": {"type": "object", "properties": {"proyecto": {"type": "string"}, "clave": {"type": "string"}, "historia": {"type": "integer"}}, "required": ["proyecto", "clave"]},
+      "annotations": {"readOnlyHint": true}
+    },
+    {
+      "name": "director_crear",
+      "description": "Crea un ítem en un plan que ya existe.",
+      "inputSchema": {"type": "object", "properties": {"proyecto": {"type": "string"}, "tipo": {"type": "string"}, "titulo": {"type": "string"}, "padre": {"type": "string"}, "cuerpo": {"type": "string"}, "destraba": {"type": "string"}, "trabajo": {"type": "string"}, "modelo": {"type": "string"}}, "required": ["proyecto", "tipo", "titulo", "modelo"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+    },
+    {
+      "name": "director_nota",
+      "description": "Anota un avance, un hallazgo o una decisión en un ítem.",
+      "inputSchema": {"type": "object", "properties": {"proyecto": {"type": "string"}, "clave": {"type": "string"}, "texto": {"type": "string"}, "tipo": {"type": "string"}, "cita": {"type": "string"}, "modelo": {"type": "string"}}, "required": ["proyecto", "clave", "texto", "modelo"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+    },
+    {
+      "name": "director_cerrar",
+      "description": "Cierra un ítem con lo que quedó hecho y cómo se comprobó.",
+      "inputSchema": {"type": "object", "properties": {"proyecto": {"type": "string"}, "clave": {"type": "string"}, "as_built": {"type": "string"}, "evidencia": {"type": "string"}, "modelo": {"type": "string"}}, "required": ["proyecto", "clave", "as_built", "modelo"]},
+      "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}
+    }
+  ]
+}
