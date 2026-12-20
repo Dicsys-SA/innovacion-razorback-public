@@ -1,6 +1,13 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/razorback-oscuro.svg">
+    <img src="assets/razorback-claro.svg" alt="Razorback Innovación" width="420">
+  </picture>
+</p>
+
 # razor: director en Claude y ChatGPT
 
-Plugin de [razorback](https://innovacion.dicsys.ai), la plataforma de innovación de Dicsys, para trabajar con el plan de tus proyectos desde **Claude** y **ChatGPT** en la web, en la nube y en el celular, sin instalar nada en tu computadora.
+Plugin de [razorback](https://innovacion.dicsys.ai), la plataforma de innovación de Dicsys, para trabajar con el plan de tus proyectos desde **Claude** y **ChatGPT**: en la web, en la app de escritorio y en el celular, sin instalar nada en tu computadora.
 
 > [!WARNING]
 > **En construcción.** El plugin todavía no está publicado y las herramientas de `director` aún no están disponibles en el servidor. Los pasos de instalación de abajo son los que van a valer desde la versión 1.0.0.
@@ -14,14 +21,49 @@ Le pedís a Claude o a ChatGPT, con tus palabras:
 - «Creá un pendiente para revisar los permisos»
 - «Cerrá el pendiente del login: quedó probado y en producción»
 
-El asistente lee y escribe **tu** plan en razorback, con tu cuenta y tus permisos. Lo que cambia ahí se ve en la web de razorback y llega a tu computadora con `director sync`.
+El asistente lee y escribe **tu** plan en razorback, con tu cuenta y tus permisos.
 
 **Trabaja solo con proyectos que ya existen.** Un proyecto nuevo se crea desde tu computadora, con el CLI `director`.
 
+## Cómo funciona director
+
+`director` es la herramienta de razorback para llevar el plan de cada proyecto: qué hay que hacer, qué se decidió y qué quedó hecho. Está hecho para trabajar con un asistente. El plan no es un documento que alguien tiene que mantener al día: es una base que el asistente lee y actualiza mientras trabaja, y que el equipo consulta cuando quiere.
+
+### Dónde vive el plan
+
+```mermaid
+flowchart LR
+    PC["Tu computadora<br/>CLI director"] <-->|director sync| R["razorback<br/>el plan publicado"]
+    W["La web de razorback"] <--> R
+    R <-->|conector MCP| A["Claude y ChatGPT<br/>con el plugin razor"]
+```
+
+- **En tu computadora**, el CLI `director` guarda el plan de cada repositorio y lo publica en razorback.
+- **En razorback** se ve el plan publicado, y también se puede editar desde la web.
+- **Desde Claude y ChatGPT**, este plugin lee y escribe ese mismo plan con el conector MCP de razorback.
+- **Lo que cambia en un lado llega a los otros.** A tu computadora baja con `director sync`.
+
+### Qué hay en un plan
+
+- **Ítems.** El trabajo se ordena en ítems que cuelgan unos de otros, por ejemplo fases que juntan pendientes, decisiones y entregas. Las palabras dependen del léxico de cada proyecto: uno habla de fases y pendientes, y otro, de tickets.
+- **Una clave por ítem.** Se asigna sola, y con ella se nombra el ítem en las conversaciones, las ramas y los commits.
+- **Un estado**, como abierto, en curso o cerrado, y de quién depende que avance: del asistente o de una persona.
+- **Una historia.** Cada cambio queda como un evento, con quién lo hizo, cuándo y por qué. Nada se borra: lo que no va más se retira, y se puede reabrir.
+
+### Cómo trabaja el asistente con el plan
+
+- **Lo que no está en el plan no existe** para la próxima conversación. Por eso anota los avances, los hallazgos y las decisiones en el momento, y no en el chat ni en un archivo.
+- **Cerrar es decir que quedó hecho y probado.** Un cierre lleva qué quedó hecho y cómo se comprobó. Si el asistente no lo sabe, te lo pregunta.
+- **Lo que depende de vos lo hacés vos.** Decidir, aprobar o gastar queda marcado para vos, y el asistente no lo hace por su cuenta.
+- **Lo que decidís en la conversación queda escrito**, con tus palabras.
+
+Estas reglas no están copiadas en el plugin: el servidor de razorback se las da a cada asistente. Así valen igual en tu computadora, en Claude y en ChatGPT.
+
 ## Qué necesitás
 
-- Una cuenta de razorback con permiso sobre Director y al menos un plan publicado.
-- Una cuenta de Claude o de ChatGPT que admita plugins y servidores MCP propios.
+- **Una cuenta de razorback** con permiso sobre Director y al menos un plan publicado. Un plan se publica desde tu computadora, con `director sync`.
+- **En Claude, cualquier plan.** En el plan Free entra un solo conector propio. En Team y Enterprise, el conector lo agrega un Owner.
+- **En ChatGPT, un workspace Business, Enterprise o Edu**, porque el plugin lo importa un admin. Poder agregar un servidor MCP propio depende de tu plan y de las políticas del workspace.
 
 ## Instalación
 
@@ -38,38 +80,57 @@ La dirección del servidor MCP es la misma en todos lados:
 https://innovacion.dicsys.ai/api/v1/mcp
 ```
 
-### Claude
+### En Claude
 
-**1. El conector.** Desde la terminal, con Claude Code 2.1.330 o más nuevo (2.1.332 en Team y Enterprise):
+**1. Conectá razorback.**
+
+1. Abrí [claude.ai/customize/connectors](https://claude.ai/customize/connectors) y elegí **Add** > **Add custom connector**.
+2. Pegá la dirección de arriba, poné `razorback` de nombre y tocá **Add**.
+3. Tocá **Connect** y entrá con tu cuenta de razorback.
+
+También se puede desde la terminal, con Claude Code 2.1.330 o más nuevo (2.1.332 en Team y Enterprise). Abre claude.ai para que termines ahí:
 
 ```bash
 claude mcp add --web razorback https://innovacion.dicsys.ai/api/v1/mcp
 ```
 
-Se abre claude.ai: confirmá el conector y entrá con tu cuenta de razorback. También se puede hacer todo en la web, en **Customize > Connectors**.
+En Team y Enterprise, primero un Owner agrega el conector para toda la organización, en **Organization settings > Connectors** > **Add** > conector propio, de tipo **Web**. Después cada persona lo encuentra en [sus conectores](https://claude.ai/customize/connectors/yours), marcado como propio, y se conecta con su cuenta.
 
-En Team y Enterprise, primero un Owner agrega el conector en **Organization settings > Connectors**. Después cada persona se conecta con su cuenta.
+**2. Agregá el plugin.**
 
-**2. El plugin.** En [claude.ai/customize/plugins](https://claude.ai/customize/plugins):
-
-1. **Add > Add marketplace**.
+1. Abrí [claude.ai/customize/plugins](https://claude.ai/customize/plugins) y elegí **Add** > **Add marketplace**.
 2. Escribí `Dicsys-SA/innovacion-razorback-public`.
-3. Activá `razor`.
-4. Si aparece **Sync automatically**, activalo para recibir las versiones nuevas.
+3. Agregá **Razorback**, el plugin `razor`.
+4. Activá **Sync automatically** para recibir las versiones nuevas sin hacer nada. Si no, **Check for updates** las trae cuando quieras.
 
-Empezá una conversación o una sesión nueva para que cargue.
+El plugin queda guardado en tu cuenta: sirve en el chat, en Cowork y en Claude Code sin volver a instalarlo.
 
-> Claude solo sincroniza un marketplace para toda una organización si el repositorio es privado o interno, y este es público. Para repartirlo a todos, un Owner puede subir la carpeta `plugins/razor` como ZIP en **Organization settings > Plugins & skills**.
+> Para darlo a toda una organización de Team o Enterprise, Claude sincroniza desde **Organization settings** solo repositorios privados o internos, y este es público. Un Owner puede subir la carpeta `plugins/razor` comprimida en ZIP, en **Organization settings > Plugins & skills** > **Add** > **Upload a plugin**.
 
-### ChatGPT
+**3. Probalo.** Abrí una conversación nueva y pedí «¿Qué proyectos tengo en razorback?». Tiene que mostrarte tus planes publicados.
 
-Lo configura un administrador del workspace (Business, Enterprise o Edu), desde la web:
+### En ChatGPT
 
-1. **El conector:** en [chatgpt.com/plugins](https://chatgpt.com/plugins), **+ > Add custom MCP server**, con la dirección de arriba y autenticación OAuth.
-2. **El plugin:** en **Admin > Plugins > Add > Import marketplace**, con `https://github.com/Dicsys-SA/innovacion-razorback-public`.
-3. Habilitar los dos para las personas que los van a usar. Cada una se conecta con su cuenta de razorback.
+**1. Conectá razorback.** ChatGPT usa un servidor MCP propio como un plugin más:
 
-En los planes Plus y Pro la disponibilidad de los servidores MCP propios puede variar.
+1. Abrí [chatgpt.com/plugins](https://chatgpt.com/plugins), tocá **+** y elegí **Add custom MCP server**.
+2. Poné `razorback` de nombre y una descripción, por ejemplo «El plan de mis proyectos».
+3. En **Connection**, pegá la dirección de arriba.
+4. Elegí autenticación OAuth, leé el aviso y aceptá con **I understand and want to continue**.
+5. Tocá **Create as a plugin** y entrá con tu cuenta de razorback.
+
+En un workspace, un admin lo crea para todos en **Admin > Plugins** > **Add** > **Create MCP plugin**. Para eso necesita el permiso **Create plugins with MCPs**, que está en **Workspace settings > Permissions & roles**.
+
+**2. Importá el plugin.** Lo hace un admin del workspace:
+
+1. En **Admin > Plugins**, elegí **Add** > **Import marketplace**.
+2. En **Source**, pegá `https://github.com/Dicsys-SA/innovacion-razorback-public`. Dejá vacíos **Path** y **Branch**.
+3. Tocá **Import marketplace** y autorizá el acceso a GitHub si lo pide.
+4. En **Import results**, abrí **Razorback** y elegí su **Installation policy**: disponible para que cada uno lo instale, o instalado para todos.
+
+ChatGPT lo vuelve a sincronizar una vez por día, así que una versión nueva tarda hasta un día en llegar.
+
+**3. Probalo.** Abrí un chat nuevo, escribí `@`, elegí razorback y pedí «¿Qué proyectos tengo en razorback?».
 
 ### ¿Ya usás el CLI `director`?
 
@@ -99,7 +160,7 @@ El CLI ya instala en tu máquina un plugin que también se llama `razor`. **El n
 | Pide conectarse de nuevo | La sesión venció: volvé a entrar desde la página del conector |
 | Se conecta, pero no ve ningún plan | Revisá en **Mi perfil > Accesos** que ese acceso incluya los planes |
 | No encuentra tu proyecto | Publicalo desde tu computadora con `director sync` |
-| Avisa que el plugin está desactualizado | Tocá **Check for updates** en el marketplace, o reinstalalo |
+| Avisa que el plugin está desactualizado | En Claude, tocá **Check for updates** en el marketplace. En ChatGPT llega con la sincronía diaria |
 
 ---
 
@@ -113,6 +174,7 @@ plugins/razor/
   .claude-plugin/plugin.json               nombre y versión del plugin
   skills/director/SKILL.md                 la skill
 sincronia.json                             contra qué contrato se verificó
+assets/                                    el logo de razorback, para este README
 ```
 
 Un solo formato sirve para los dos, con rutas relativas dentro de este repositorio. El plugin **no declara el servidor MCP**: ChatGPT puede dejar solo para escritorio un plugin que lo trae adentro.
