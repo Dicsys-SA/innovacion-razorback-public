@@ -147,7 +147,7 @@ El CLI ya instala en tu máquina un plugin que también se llama `razor`. **El n
 ## Permisos y privacidad
 
 - Entrás con tu cuenta de razorback. Este repositorio no guarda claves, datos ni planes.
-- Al autorizar el conector elegís si ese asistente puede leer tus planes, escribirlos o ninguna de las dos.
+- Al autorizar el conector, ese asistente va a poder leer y modificar tus planes. La pantalla de autorizar te lo avisa antes de que aprobés.
 - Solo llega a tus propios planes, no a los de otras personas.
 - Podés cortar el acceso cuando quieras, en razorback: **Mi perfil > Accesos**.
 - Lo que el asistente lee del plan pasa a formar parte de tu conversación con Claude o ChatGPT.
@@ -158,7 +158,7 @@ El CLI ya instala en tu máquina un plugin que también se llama `razor`. **El n
 |---|---|
 | El asistente dice que no tiene las herramientas | Falta el conector, o hay que empezar una conversación nueva |
 | Pide conectarse de nuevo | La sesión venció: volvé a entrar desde la página del conector |
-| Se conecta, pero no ve ningún plan | Revisá en **Mi perfil > Accesos** que ese acceso incluya los planes |
+| Se conecta, pero no ve ningún plan | A tu cuenta de razorback le falta el permiso de lectura sobre Director, o todavía no publicaste ningún plan: se publica desde tu computadora con `director sync` |
 | No encuentra tu proyecto | Publicalo desde tu computadora con `director sync` |
 | Avisa que el plugin está desactualizado | En Claude, tocá **Check for updates** en el marketplace. En ChatGPT llega con la sincronía diaria |
 
