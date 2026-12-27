@@ -46,10 +46,10 @@ function contar({ cases = [], partial, partialReason, costUsd }) {
   console.log(`\n${cases.length} casos, USD ${(costUsd ?? 0).toFixed(2)} a precio de lista. Detalle en pruebas/resultados/ultimo.json`);
 }
 
-const copia = mkdtempSync(join(tmpdir(), "razor-pruebas-"));
+const copia = mkdtempSync(join(tmpdir(), "razorback-director-pruebas-"));
 let estado = 1;
 try {
-  cpSync(join(RAIZ, "plugins", "razor"), copia, { recursive: true });
+  cpSync(join(RAIZ, "plugins", "razorback-director"), copia, { recursive: true });
   writeFileSync(
     join(copia, ".mcp.json"),
     JSON.stringify({ mcpServers: { razorback: { command: "node", args: ["--version"] } } }),

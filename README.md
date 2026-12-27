@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-# razor: director en Claude y ChatGPT
+# razorback-director: el plan en Claude y ChatGPT
 
 Plugin de [razorback](https://innovacion.dicsys.ai), la plataforma de innovación de Dicsys, para trabajar con el plan de tus proyectos desde **Claude** y **ChatGPT**: en la web, en la app de escritorio y en el celular, sin instalar nada en tu computadora.
 
@@ -35,7 +35,7 @@ El asistente lee y escribe **tu** plan en razorback, con tu cuenta y tus permiso
 flowchart LR
     PC["Tu computadora<br/>CLI director"] <-->|director sync| R["razorback<br/>el plan publicado"]
     W["La web de razorback"] <--> R
-    R <-->|conector MCP| A["Claude y ChatGPT<br/>con el plugin razor"]
+    R <-->|conector MCP| A["Claude y ChatGPT<br/>con el plugin razorback-director"]
 ```
 
 - **En tu computadora**, el CLI `director` guarda el plan de cada repositorio y lo publica en razorback.
@@ -72,7 +72,7 @@ Son dos piezas, y hacen falta las dos:
 | Pieza | Qué aporta |
 |---|---|
 | **El conector MCP** | Las herramientas para leer y escribir el plan |
-| **El plugin `razor`** | La skill que le dice al asistente cuándo y cómo usarlas |
+| **El plugin `razorback-director`** | La skill que le dice al asistente cuándo y cómo usarlas |
 
 La dirección del servidor MCP es la misma en todos lados:
 
@@ -100,12 +100,12 @@ En Team y Enterprise, primero un Owner agrega el conector para toda la organizac
 
 1. Abrí [claude.ai/customize/plugins](https://claude.ai/customize/plugins) y elegí **Add** > **Add marketplace**.
 2. Escribí `Dicsys-SA/innovacion-razorback-public`.
-3. Agregá **Razorback**, el plugin `razor`.
+3. Agregá **Razorback Director**, el plugin `razorback-director`.
 4. Activá **Sync automatically** para recibir las versiones nuevas sin hacer nada. Si no, **Check for updates** las trae cuando quieras.
 
 El plugin queda guardado en tu cuenta: sirve en el chat, en Cowork y en Claude Code sin volver a instalarlo.
 
-> Para darlo a toda una organización de Team o Enterprise, Claude sincroniza desde **Organization settings** solo repositorios privados o internos, y este es público. Un Owner puede subir la carpeta `plugins/razor` comprimida en ZIP, en **Organization settings > Plugins & skills** > **Add** > **Upload a plugin**.
+> Para darlo a toda una organización de Team o Enterprise, Claude sincroniza desde **Organization settings** solo repositorios privados o internos, y este es público. Un Owner puede subir la carpeta `plugins/razorback-director` comprimida en ZIP, en **Organization settings > Plugins & skills** > **Add** > **Upload a plugin**.
 
 **3. Probalo.** Abrí una conversación nueva y pedí «¿Qué proyectos tengo en razorback?». Tiene que mostrarte tus planes publicados.
 
@@ -126,7 +126,7 @@ En un workspace, un admin lo crea para todos en **Admin > Plugins** > **Add** > 
 1. En **Admin > Plugins**, elegí **Add** > **Import marketplace**.
 2. En **Source**, pegá `https://github.com/Dicsys-SA/innovacion-razorback-public`. Dejá vacíos **Path** y **Branch**.
 3. Tocá **Import marketplace** y autorizá el acceso a GitHub si lo pide.
-4. En **Import results**, abrí **Razorback** y elegí su **Installation policy**: disponible para que cada uno lo instale, o instalado para todos.
+4. En **Import results**, abrí **Razorback Director** y elegí su **Installation policy**: disponible para que cada uno lo instale, o instalado para todos.
 
 ChatGPT lo vuelve a sincronizar una vez por día, así que una versión nueva tarda hasta un día en llegar.
 
@@ -136,7 +136,7 @@ ChatGPT lo vuelve a sincronizar una vez por día, así que una versión nueva ta
 
 En tu computadora seguí usando el CLI: es más completo y funciona sin conexión. Este plugin es para los lugares donde el CLI no está.
 
-El CLI ya instala en tu máquina un plugin que también se llama `razor`. **El nombre es el mismo a propósito:** en la terminal, Claude Code carga el del CLI y deja afuera el de tu cuenta. Puede que lo veas como «no cargado», y está bien. Así la skill se llama igual en todos lados: `/razor:director`.
+El CLI ya instala en tu máquina su propio plugin, con otro nombre. Los plugins de tu cuenta también llegan a Claude Code, así que en la terminal podés ver dos skills `director`: la del CLI y la de este plugin, `/razorback-director:director`. Usá la del CLI. Si se activa la de este, lo primero que hace es fijarse si está el CLI, y trabaja con él.
 
 ## Cómo se elige el proyecto
 
@@ -170,7 +170,7 @@ El CLI ya instala en tu máquina un plugin que también se llama `razor`. **El n
 
 ```
 .claude-plugin/marketplace.json            el marketplace: lo leen Claude y ChatGPT
-plugins/razor/
+plugins/razorback-director/
   .claude-plugin/plugin.json               nombre y versión del plugin
   skills/director/SKILL.md                 la skill
 sincronia.json                             contra qué contrato se verificó
@@ -243,8 +243,8 @@ Antes de cada versión del plugin, y cuando salga una versión nueva de `directo
 | Qué | Nombre |
 |---|---|
 | Marketplace | `razorback-public` |
-| Plugin | `razor`, que se muestra como «Razorback» |
-| Skill | `director`, que se invoca `/razor:director` |
+| Plugin | `razorback-director`, que se muestra como «Razorback Director» |
+| Skill | `director`, que se invoca `/razorback-director:director` |
 | Conector MCP | `razorback` |
 | Autor | Innovación - Dicsys.AI |
 
@@ -252,7 +252,7 @@ El marketplace **no** se llama `razorback` porque ese es el que arma el CLI en c
 
 ## Versiones
 
-- La versión vive en `plugins/razor/.claude-plugin/plugin.json` y sigue [SemVer](https://semver.org/lang/es/).
+- La versión vive en `plugins/razorback-director/.claude-plugin/plugin.json` y sigue [SemVer](https://semver.org/lang/es/).
 - **Todo cambio dentro de `plugins/` sube la versión.** Con el mismo número, quien ya lo instaló puede no recibir el cambio.
 - La versión del plugin es independiente de la del contrato: la relación entre las dos está en `sincronia.json`.
 
@@ -266,10 +266,10 @@ El marketplace **no** se llama `razorback` porque ese es el que arma el CLI en c
 
 ```bash
 claude plugin validate .
-claude --plugin-dir ./plugins/razor
+claude --plugin-dir ./plugins/razorback-director
 ```
 
-La segunda línea abre una sesión con el plugin de esta carpeta, y por esa sesión reemplaza al `razor` que instaló el CLI. No lo instales desde el marketplace en una máquina que ya tiene el CLI: quedarían dos plugins con el mismo nombre.
+La segunda línea abre una sesión con el plugin de esta carpeta, sin instalarlo. No lo instales desde el marketplace en una máquina que ya tiene el CLI: quedarían dos skills `director`.
 
 ## Este repositorio es público
 

@@ -1,4 +1,4 @@
-# razor para Claude y ChatGPT
+# razorback-director para Claude y ChatGPT
 
 Plugin de razorback para trabajar con el plan de un proyecto desde Claude y ChatGPT, donde no está el CLI `director`. Acá viven el marketplace, el plugin y la skill. El servidor MCP vive en la plataforma razorback, y las reglas del plan, en el CLI `director`.
 
@@ -29,7 +29,7 @@ Los ejemplos se inventan. Las claves del plan van en las ramas y en los mensajes
 
 ## Versiones
 
-- **Todo cambio dentro de `plugins/` sube `version`** en `plugins/razor/.claude-plugin/plugin.json`. Con el mismo número, quien ya lo instaló puede no recibirlo.
+- **Todo cambio dentro de `plugins/` sube `version`** en `plugins/razorback-director/.claude-plugin/plugin.json`. Con el mismo número, quien ya lo instaló puede no recibirlo.
 - Lo que está fuera de `plugins/` no se instala y no sube la versión.
 - Los nombres del marketplace, del plugin y de la skill no se cambian: obligan a todos a reinstalar.
 
@@ -48,5 +48,5 @@ node scripts/probar-skill.mjs
 ## Lo que no se hace
 
 - Declarar el servidor MCP en el plugin, o sumarle una carpeta `bin/`.
-- Instalar este plugin en una máquina que tiene el CLI: quedan dos con el mismo nombre. Para probarlo, `claude --plugin-dir ./plugins/razor`.
+- Instalar este plugin en una máquina que tiene el CLI: quedan dos skills `director`. Para probarlo, `claude --plugin-dir ./plugins/razorback-director`.
 - Escribir el plan o los pendientes en un archivo: se llevan en `director`.
