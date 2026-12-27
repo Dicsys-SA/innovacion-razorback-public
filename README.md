@@ -10,7 +10,7 @@
 Plugin de [razorback](https://innovacion.dicsys.ai), la plataforma de innovación de Dicsys, para trabajar con el plan de tus proyectos desde **Claude** y **ChatGPT**: en la web, en la app de escritorio y en el celular, sin instalar nada en tu computadora.
 
 > [!WARNING]
-> **En construcción.** El plugin todavía no está publicado y las herramientas de `director` aún no están disponibles en el servidor. Los pasos de instalación de abajo son los que van a valer desde la versión 1.0.0.
+> **En construcción.** Falta probar la instalación completa en Claude y en ChatGPT. Los pasos de abajo pueden cambiar hasta la versión 1.0.0.
 
 ## Qué podés hacer
 
@@ -74,10 +74,10 @@ Son dos piezas, y hacen falta las dos:
 | **El conector MCP** | Las herramientas para leer y escribir el plan |
 | **El plugin `razorback-director`** | La skill que le dice al asistente cuándo y cómo usarlas |
 
-La dirección del servidor MCP es la misma en todos lados:
+El conector usa la dirección propia de director, que trae solo las herramientas del plan. Es la misma en Claude y en ChatGPT:
 
 ```
-https://innovacion.dicsys.ai/api/v1/mcp
+https://innovacion.dicsys.ai/api/v1/mcp/director
 ```
 
 ### En Claude
@@ -91,7 +91,7 @@ https://innovacion.dicsys.ai/api/v1/mcp
 También se puede desde la terminal, con Claude Code 2.1.330 o más nuevo (2.1.332 en Team y Enterprise). Abre claude.ai para que termines ahí:
 
 ```bash
-claude mcp add --web razorback https://innovacion.dicsys.ai/api/v1/mcp
+claude mcp add --web razorback https://innovacion.dicsys.ai/api/v1/mcp/director
 ```
 
 En Team y Enterprise, primero un Owner agrega el conector para toda la organización, en **Organization settings > Connectors** > **Add** > conector propio, de tipo **Web**. Después cada persona lo encuentra en [sus conectores](https://claude.ai/customize/connectors/yours), marcado como propio, y se conecta con su cuenta.
@@ -158,6 +158,7 @@ El CLI ya instala en tu máquina su propio plugin, con otro nombre. Los plugins 
 |---|---|
 | El asistente dice que no tiene las herramientas | Falta el conector, o hay que empezar una conversación nueva |
 | Pide conectarse de nuevo | La sesión venció: volvé a entrar desde la página del conector |
+| Conectaste la dirección anterior, `https://innovacion.dicsys.ai/api/v1/mcp` | Sigue andando. Para pasar a la de director, quitá ese conector, agregá el nuevo y autorizalo: el permiso de una dirección no sirve en la otra |
 | Se conecta, pero no ve ningún plan | A tu cuenta de razorback le falta el permiso de lectura sobre Director, o todavía no publicaste ningún plan: se publica desde tu computadora con `director sync` |
 | No encuentra tu proyecto | Publicalo desde tu computadora con `director sync` |
 | Avisa que el plugin está desactualizado | En Claude, tocá **Check for updates** en el marketplace. En ChatGPT llega con la sincronía diaria |
@@ -207,7 +208,7 @@ flowchart LR
 | Un léxico | Lo cambia | Nada: la guía lee el léxico de cada plan | Nada |
 | Una herramienta o un parámetro opcional **nuevos** | Nada | Sube la versión **menor** de `RZB-PLAT-MCP` | Solo si conviene que la skill lo nombre |
 | Una herramienta que se **renombra, se saca** o pide un dato nuevo | Nada | Sube la versión **mayor** de `RZB-PLAT-MCP` | Versión nueva del plugin, con el orden de abajo |
-| La dirección del servidor MCP | Nada | Mantiene la anterior un tiempo | README y versión nueva |
+| La dirección del servidor MCP | Nada | Mantiene la anterior un tiempo | README. El plugin no la lleva, así que no sube de versión |
 | El formato de plugins de Claude o de ChatGPT | Nada | Nada | Manifiestos, validación y README |
 
 ### El orden en un cambio que rompe
