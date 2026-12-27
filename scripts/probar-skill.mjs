@@ -7,12 +7,12 @@
 // Lo que sigue al nombre del script pasa tal cual a `claude plugin eval`. Usa tu
 // cuenta de Claude y consume tokens.
 //
-// Claude solo simula los servidores que declara el plugin, y este no declara
-// ninguno. Por eso las pruebas corren sobre una copia temporal, que suma el
-// servidor y los casos; lo que se publica en plugins/ no cambia.
+// Las pruebas corren sobre una copia temporal del plugin, que suma los casos y las
+// respuestas simuladas de su conector: el servidor de verdad no se usa, y lo que se
+// publica en plugins/ no cambia.
 
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,18 +50,14 @@ const copia = mkdtempSync(join(tmpdir(), "razorback-director-pruebas-"));
 let estado = 1;
 try {
   cpSync(join(RAIZ, "plugins", "razorback-director"), copia, { recursive: true });
-  writeFileSync(
-    join(copia, ".mcp.json"),
-    JSON.stringify({ mcpServers: { razorback: { command: "node", args: ["--version"] } } }),
-  );
   for (const caso of readdirSync(CASOS)) {
     const destino = join(copia, "evals", caso);
     const propios = join(CASOS, caso, "mocks");
     cpSync(join(CASOS, caso), destino, { recursive: true, filter: (de) => !de.startsWith(propios) });
     // Sin carpeta mocks, el caso corre como si el conector no estuviera.
     if (!existsSync(propios)) continue;
-    cpSync(SERVIDOR, join(destino, "mocks", "razorback"), { recursive: true });
-    cpSync(propios, join(destino, "mocks", "razorback"), { recursive: true, filter: (de) => !de.endsWith(".gitkeep") });
+    cpSync(SERVIDOR, join(destino, "mocks", "razorback-director"), { recursive: true });
+    cpSync(propios, join(destino, "mocks", "razorback-director"), { recursive: true, filter: (de) => !de.endsWith(".gitkeep") });
   }
 
   const resultado = join(RAIZ, "pruebas", "resultados", "ultimo.json");
