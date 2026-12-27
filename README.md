@@ -104,7 +104,7 @@ En Team y Enterprise, primero un Owner agrega el conector para toda la organizac
 
 ### En ChatGPT
 
-**1. Conectá razorback.** ChatGPT puede dejar solo para la app de escritorio el conector que viene en el plugin, así que acá se conecta aparte, como un plugin más:
+**1. Conectá razorback.** Como el plugin trae el conector adentro, ChatGPT puede marcarlo entero como **Desktop only**, y así no corre en la web. Para tener las herramientas también ahí, conectá el servidor aparte, como un plugin más:
 
 1. Abrí [chatgpt.com/plugins](https://chatgpt.com/plugins), tocá **+** y elegí **Add custom MCP server**.
 2. Poné `razorback-director` de nombre y una descripción, por ejemplo «El plan de mis proyectos».
@@ -122,6 +122,8 @@ En un workspace, un admin lo crea para todos en **Admin > Plugins** > **Add** > 
 4. En **Import results**, abrí **Razorback Director** y elegí su **Installation policy**: disponible para que cada uno lo instale, o instalado para todos.
 
 ChatGPT lo vuelve a sincronizar una vez por día, así que una versión nueva tarda hasta un día en llegar.
+
+Si el plugin queda marcado **Desktop only**, en la web vas a tener las herramientas del paso 1, pero puede faltar la skill. Todavía no está probado.
 
 **3. Probalo.** Abrí un chat nuevo, escribí `@`, elegí `razorback-director` y pedí «¿Qué proyectos tengo en razorback?».
 
@@ -172,7 +174,7 @@ sincronia.json                             contra qué contrato se verificó
 assets/                                    el logo de razorback, para este README
 ```
 
-Un solo formato sirve para los dos, con rutas relativas dentro de este repositorio. El conector lleva **solo la dirección** del servidor MCP: nada de claves, porque este archivo lo recibe cualquiera que instala el plugin.
+Un solo formato sirve para los dos, con rutas relativas dentro de este repositorio. El conector lleva **solo la dirección** del servidor MCP: nada de claves, porque este archivo lo recibe cualquiera que instala el plugin. Tiene un costo: ChatGPT puede marcar **Desktop only** un plugin que declara un servidor MCP, [aunque sea remoto](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github).
 
 ## Los tres repositorios
 
