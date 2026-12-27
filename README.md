@@ -10,7 +10,7 @@
 Plugin de [razorback](https://innovacion.dicsys.ai), la plataforma de innovación de Dicsys, para trabajar con el plan de tus proyectos desde **Claude** y **ChatGPT**: en la web, en la app de escritorio y en el celular, sin instalar nada en tu computadora.
 
 > [!WARNING]
-> **En construcción.** El plugin todavía no está publicado y las herramientas de `director` aún no están disponibles en el servidor. Los pasos de instalación de abajo son los que van a valer desde la versión 1.0.0.
+> **En construcción.** Falta probar la instalación completa en Claude y en ChatGPT. Los pasos de abajo pueden cambiar hasta la versión 1.0.0.
 
 ## Qué podés hacer
 
@@ -67,36 +67,22 @@ Estas reglas no están copiadas en el plugin: el servidor de razorback se las da
 
 ## Instalación
 
-Son dos piezas, y hacen falta las dos:
+Se instala una sola cosa, el plugin `razorback-director`, que trae las dos piezas que hacen falta:
 
 | Pieza | Qué aporta |
 |---|---|
+| **La skill `director`** | Le dice al asistente cuándo y cómo usar las herramientas |
 | **El conector MCP** | Las herramientas para leer y escribir el plan |
-| **El plugin `razorback-director`** | La skill que le dice al asistente cuándo y cómo usarlas |
 
-La dirección del servidor MCP es la misma en todos lados:
+El conector no trae claves: cada persona entra con su cuenta de razorback. Usa la dirección propia de director, que tiene solo las herramientas del plan:
 
 ```
-https://innovacion.dicsys.ai/api/v1/mcp
+https://innovacion.dicsys.ai/api/v1/mcp/director
 ```
 
 ### En Claude
 
-**1. Conectá razorback.**
-
-1. Abrí [claude.ai/customize/connectors](https://claude.ai/customize/connectors) y elegí **Add** > **Add custom connector**.
-2. Pegá la dirección de arriba, poné `razorback` de nombre y tocá **Add**.
-3. Tocá **Connect** y entrá con tu cuenta de razorback.
-
-También se puede desde la terminal, con Claude Code 2.1.330 o más nuevo (2.1.332 en Team y Enterprise). Abre claude.ai para que termines ahí:
-
-```bash
-claude mcp add --web razorback https://innovacion.dicsys.ai/api/v1/mcp
-```
-
-En Team y Enterprise, primero un Owner agrega el conector para toda la organización, en **Organization settings > Connectors** > **Add** > conector propio, de tipo **Web**. Después cada persona lo encuentra en [sus conectores](https://claude.ai/customize/connectors/yours), marcado como propio, y se conecta con su cuenta.
-
-**2. Agregá el plugin.**
+**1. Agregá el plugin.**
 
 1. Abrí [claude.ai/customize/plugins](https://claude.ai/customize/plugins) y elegí **Add** > **Add marketplace**.
 2. Escribí `Dicsys-SA/innovacion-razorback-public`.
@@ -105,16 +91,23 @@ En Team y Enterprise, primero un Owner agrega el conector para toda la organizac
 
 El plugin queda guardado en tu cuenta: sirve en el chat, en Cowork y en Claude Code sin volver a instalarlo.
 
-> Para darlo a toda una organización de Team o Enterprise, Claude sincroniza desde **Organization settings** solo repositorios privados o internos, y este es público. Un Owner puede subir la carpeta `plugins/razorback-director` comprimida en ZIP, en **Organization settings > Plugins & skills** > **Add** > **Upload a plugin**.
+**2. Conectalo con tu cuenta.** Puede que Claude te lo pida apenas agregás el plugin. Si no:
+
+1. Abrí **Razorback Director** en [tus plugins](https://claude.ai/customize/plugins/yours).
+2. En **Connectors**, conectá `razorback-director` y entrá con tu cuenta de razorback.
+
+En Team y Enterprise, primero un Owner agrega el conector para toda la organización, en **Organization settings > Connectors**, con la dirección de arriba. Después cada persona lo conecta con su cuenta.
+
+> Para darle el plugin a toda una organización de Team o Enterprise, Claude sincroniza desde **Organization settings** solo repositorios privados o internos, y este es público. Un Owner puede subir la carpeta `plugins/razorback-director` comprimida en ZIP, en **Organization settings > Plugins & skills** > **Add** > **Upload a plugin**.
 
 **3. Probalo.** Abrí una conversación nueva y pedí «¿Qué proyectos tengo en razorback?». Tiene que mostrarte tus planes publicados.
 
 ### En ChatGPT
 
-**1. Conectá razorback.** ChatGPT usa un servidor MCP propio como un plugin más:
+**1. Conectá razorback.** Como el plugin trae el conector adentro, ChatGPT puede marcarlo entero como **Desktop only**, y así no corre en la web. Para tener las herramientas también ahí, conectá el servidor aparte, como un plugin más:
 
 1. Abrí [chatgpt.com/plugins](https://chatgpt.com/plugins), tocá **+** y elegí **Add custom MCP server**.
-2. Poné `razorback` de nombre y una descripción, por ejemplo «El plan de mis proyectos».
+2. Poné `razorback-director` de nombre y una descripción, por ejemplo «El plan de mis proyectos».
 3. En **Connection**, pegá la dirección de arriba.
 4. Elegí autenticación OAuth, leé el aviso y aceptá con **I understand and want to continue**.
 5. Tocá **Create as a plugin** y entrá con tu cuenta de razorback.
@@ -130,13 +123,15 @@ En un workspace, un admin lo crea para todos en **Admin > Plugins** > **Add** > 
 
 ChatGPT lo vuelve a sincronizar una vez por día, así que una versión nueva tarda hasta un día en llegar.
 
-**3. Probalo.** Abrí un chat nuevo, escribí `@`, elegí razorback y pedí «¿Qué proyectos tengo en razorback?».
+Si el plugin queda marcado **Desktop only**, en la web vas a tener las herramientas del paso 1, pero puede faltar la skill. Todavía no está probado.
+
+**3. Probalo.** Abrí un chat nuevo, escribí `@`, elegí `razorback-director` y pedí «¿Qué proyectos tengo en razorback?».
 
 ### ¿Ya usás el CLI `director`?
 
 En tu computadora seguí usando el CLI: es más completo y funciona sin conexión. Este plugin es para los lugares donde el CLI no está.
 
-El CLI ya instala en tu máquina su propio plugin, con otro nombre. Los plugins de tu cuenta también llegan a Claude Code, así que en la terminal podés ver dos skills `director`: la del CLI y la de este plugin, `/razorback-director:director`. Usá la del CLI. Si se activa la de este, lo primero que hace es fijarse si está el CLI, y trabaja con él.
+El CLI ya instala en tu máquina su propio plugin, con otro nombre. Los plugins de tu cuenta también llegan a Claude Code, así que en la terminal podés ver dos skills `director`: la del CLI y la de este plugin, `/razorback-director:director`. Usá la del CLI. Si se activa la de este, lo primero que hace es fijarse si está el CLI, y trabaja con él. El conector de este plugin también aparece en la terminal: con el CLI no hace falta conectarlo.
 
 ## Cómo se elige el proyecto
 
@@ -156,8 +151,9 @@ El CLI ya instala en tu máquina su propio plugin, con otro nombre. Los plugins 
 
 | Qué pasa | Qué hacer |
 |---|---|
-| El asistente dice que no tiene las herramientas | Falta el conector, o hay que empezar una conversación nueva |
+| El asistente dice que no tiene las herramientas | Falta conectar el conector que trae el plugin, o hay que empezar una conversación nueva |
 | Pide conectarse de nuevo | La sesión venció: volvé a entrar desde la página del conector |
+| Conectaste la dirección anterior, `https://innovacion.dicsys.ai/api/v1/mcp` | Sigue andando. Para pasar a la de director, quitá ese conector y conectá el que trae el plugin: el permiso de una dirección no sirve en la otra |
 | Se conecta, pero no ve ningún plan | A tu cuenta de razorback le falta el permiso de lectura sobre Director, o todavía no publicaste ningún plan: se publica desde tu computadora con `director sync` |
 | No encuentra tu proyecto | Publicalo desde tu computadora con `director sync` |
 | Avisa que el plugin está desactualizado | En Claude, tocá **Check for updates** en el marketplace. En ChatGPT llega con la sincronía diaria |
@@ -172,12 +168,13 @@ El CLI ya instala en tu máquina su propio plugin, con otro nombre. Los plugins 
 .claude-plugin/marketplace.json            el marketplace: lo leen Claude y ChatGPT
 plugins/razorback-director/
   .claude-plugin/plugin.json               nombre y versión del plugin
+  .mcp.json                                el conector: la dirección del servidor MCP
   skills/director/SKILL.md                 la skill
 sincronia.json                             contra qué contrato se verificó
 assets/                                    el logo de razorback, para este README
 ```
 
-Un solo formato sirve para los dos, con rutas relativas dentro de este repositorio. El plugin **no declara el servidor MCP**: ChatGPT puede dejar solo para escritorio un plugin que lo trae adentro.
+Un solo formato sirve para los dos, con rutas relativas dentro de este repositorio. El conector lleva **solo la dirección** del servidor MCP: nada de claves, porque este archivo lo recibe cualquiera que instala el plugin. Tiene un costo: ChatGPT puede marcar **Desktop only** un plugin que declara un servidor MCP, [aunque sea remoto](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github).
 
 ## Los tres repositorios
 
@@ -207,7 +204,7 @@ flowchart LR
 | Un léxico | Lo cambia | Nada: la guía lee el léxico de cada plan | Nada |
 | Una herramienta o un parámetro opcional **nuevos** | Nada | Sube la versión **menor** de `RZB-PLAT-MCP` | Solo si conviene que la skill lo nombre |
 | Una herramienta que se **renombra, se saca** o pide un dato nuevo | Nada | Sube la versión **mayor** de `RZB-PLAT-MCP` | Versión nueva del plugin, con el orden de abajo |
-| La dirección del servidor MCP | Nada | Mantiene la anterior un tiempo | README y versión nueva |
+| La dirección del servidor MCP | Nada | Mantiene la anterior un tiempo | `.mcp.json`, README y versión nueva |
 | El formato de plugins de Claude o de ChatGPT | Nada | Nada | Manifiestos, validación y README |
 
 ### El orden en un cambio que rompe
@@ -245,7 +242,7 @@ Antes de cada versión del plugin, y cuando salga una versión nueva de `directo
 | Marketplace | `razorback-public` |
 | Plugin | `razorback-director`, que se muestra como «Razorback Director» |
 | Skill | `director`, que se invoca `/razorback-director:director` |
-| Conector MCP | `razorback` |
+| Conector MCP | `razorback-director` |
 | Autor | Innovación - Dicsys.AI |
 
 El marketplace **no** se llama `razorback` porque ese es el que arma el CLI en cada máquina, y Claude Code no admite dos con el mismo nombre.

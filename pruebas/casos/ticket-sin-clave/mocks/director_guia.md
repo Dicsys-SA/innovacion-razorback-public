@@ -2,7 +2,7 @@
 expect:
   contrato: 1
 ---
-{"contrato": "1.1", "al_dia": true, "aviso": null,
+{"contrato": "1.2", "al_dia": true, "aviso": null,
  "guia": "# Cómo se trabaja con el plan\n\nEste plan es un backlog: sus tickets los crea el tracker.\n\n- Para saber qué falta, director_resumen. Para encontrar un ítem, director_buscar.\n- Dónde va lo que aparece: si lo cubre el pendiente en curso, es una nota; si es de un ticket vivo, un pendiente en ese ticket; si no es de ningún ticket, una extra task. No inventes tickets.\n- Un ticket entra con la clave que le dio el tracker, como JIR-123: director_crear la pide en clave. Si la persona no la dijo, preguntásela antes de crearlo. Nunca la inventes.\n- Cerrar pide as_built, qué quedó hecho. Si la persona no lo dijo, preguntáselo.\n- Después de escribir, contá en una línea qué quedó.",
  "lexico": {"clave": "jira", "nombre": "Backlog de tickets", "perfil": "backlog", "raiz": "ticket"},
  "vocabulario": {

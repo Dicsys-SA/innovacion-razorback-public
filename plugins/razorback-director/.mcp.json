@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "razorback-director": {
+      "type": "http",
+      "url": "https://innovacion.dicsys.ai/api/v1/mcp/director"
+    }
+  }
+}

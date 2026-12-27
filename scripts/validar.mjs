@@ -102,9 +102,28 @@ function validarPlugin({ nombre, carpeta }) {
     if (!p[campo]) falla(manifiesto, `falta ${campo}`);
   }
   if (p.icon && !existsSync(ruta(join(carpeta, p.icon)))) falla(manifiesto, `no existe el icono ${p.icon}`);
-  if (p.mcpServers) falla(manifiesto, "declara un servidor MCP: se conecta aparte");
-  for (const sobra of [".mcp.json", "bin"]) {
-    if (existsSync(ruta(join(carpeta, sobra)))) falla(`${carpeta}/${sobra}`, "no puede estar en el plugin");
+  if (p.mcpServers) falla(manifiesto, "declara un servidor MCP: va en el .mcp.json");
+  if (existsSync(ruta(join(carpeta, "bin")))) falla(`${carpeta}/bin`, "no puede estar en el plugin");
+  validarConector(carpeta);
+}
+
+// El conector lleva solo la dirección: el archivo lo recibe cualquiera que instala el plugin.
+function validarConector(carpeta) {
+  const archivo = `${carpeta}/.mcp.json`;
+  const servidores = Object.entries(leerJson(archivo)?.mcpServers ?? {});
+  if (servidores.length !== 1) {
+    if (existsSync(ruta(archivo))) falla(archivo, `tiene que declarar un solo servidor y declara ${servidores.length}`);
+    return;
+  }
+  const [[nombre, servidor]] = servidores;
+  for (const campo of Object.keys(servidor)) {
+    if (!["type", "url"].includes(campo)) falla(archivo, `«${nombre}» tiene ${campo}: lleva solo type y url`);
+  }
+  if (servidor.type !== "http") falla(archivo, `type de «${nombre}» tiene que ser http`);
+  if (!/^https:\/\/[\w.-]+\/[\w/-]+$/.test(servidor.url ?? "")) {
+    falla(archivo, `url de «${nombre}» tiene que ser https, sin usuario ni parámetros`);
+  } else if (!leer("README.md").split(/\s+/).includes(servidor.url)) {
+    falla("README.md", `no dice la dirección del conector, ${servidor.url}`);
   }
 }
 
@@ -284,7 +303,7 @@ if ((iBase >= 0 && !base) || args.length !== (iBase >= 0 ? 2 : 0)) {
 const archivos = archivosDelRepo();
 const propios = [MARKETPLACE, SINCRONIA];
 for (const archivo of archivos) {
-  if (archivo.endsWith(".json") && !propios.includes(archivo) && !archivo.endsWith("plugin.json")) leerJson(archivo);
+  if (archivo.endsWith(".json") && !propios.includes(archivo) && !/(?:plugin|\.mcp)\.json$/.test(archivo)) leerJson(archivo);
 }
 
 const sincronia = validarSincronia();

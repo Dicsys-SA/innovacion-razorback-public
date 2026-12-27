@@ -13,11 +13,11 @@ Esta skill dice cómo entrar al plan. **Las reglas para trabajar en él no está
 
 **Si esta sesión tiene el CLI `director`, usá el CLI** y no sigas con esta skill. Es el caso de una sesión en la computadora de la persona: si podés correr comandos, probá con `director --version`. El CLI es más completo y anda sin conexión.
 
-**Si no, con las herramientas del conector `razorback`**: `director_proyectos`, `director_guia` y las demás que empiezan con `director_`. Si tu entorno las carga a pedido, buscalas por ese nombre antes de decir que faltan.
+**Si no, con las herramientas del conector `razorback-director`**, que viene con este plugin: `director_proyectos`, `director_guia` y las demás que empiezan con `director_`. Si tu entorno las carga a pedido, buscalas por ese nombre antes de decir que faltan.
 
 **Si no aparecen**, frená y decíselo a la persona:
 
-- Falta conectar razorback, o a su cuenta de razorback le falta el permiso de lectura sobre Director, el mismo que pide la web para ver los planes.
+- El conector viene con el plugin, pero cada persona lo conecta con su cuenta de razorback. Puede que no lo haya hecho, o que a su cuenta le falte el permiso de lectura sobre Director, el mismo que pide la web para ver los planes.
 - Los pasos están en https://github.com/Dicsys-SA/innovacion-razorback-public#instalación, y después hay que empezar una conversación nueva.
 
 Si aparecen algunas y falta justo la que necesitás, puede estar apagada en razorback: decíselo a la persona y no la reemplaces con otra.

@@ -47,6 +47,6 @@ node scripts/probar-skill.mjs
 
 ## Lo que no se hace
 
-- Declarar el servidor MCP en el plugin, o sumarle una carpeta `bin/`.
+- Poner en el `.mcp.json` del plugin algo más que la dirección del servidor, o sumarle una carpeta `bin/`.
 - Instalar este plugin en una máquina que tiene el CLI: quedan dos skills `director`. Para probarlo, `claude --plugin-dir ./plugins/razorback-director`.
 - Escribir el plan o los pendientes en un archivo: se llevan en `director`.
